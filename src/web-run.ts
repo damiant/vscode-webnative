@@ -126,11 +126,12 @@ let serveUnknownMsg = false;
 /**
  * Returns the token between the package manager run command and the serve script arguments.
  *
- * npm needs `--` to forward the options to the script. Yarn Berry (2+) forwards script arguments
- * as-is, so `--` reaches the script as a literal argument and the framework reports an empty or
+ * npm needs `--` to forward the options to the script. pnpm (7+) and Yarn Berry (2+) forward script
+ * arguments as-is, so `--` reaches the script as a literal argument and the framework reports an empty or
  * unknown option. Yarn Classic needs `--` because `yarn exec` reads leading `--options` itself.
  */
 export function getServeScriptArgumentSeparator(packageManager: PackageManager, isModernYarn: boolean): string {
+  if (packageManager === PackageManager.pnpm) return ' ';
   return packageManager === PackageManager.yarn && isModernYarn ? ' ' : ' -- ';
 }
 

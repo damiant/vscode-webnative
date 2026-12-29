@@ -43,7 +43,7 @@ afterEach(() => {
 
 test.each([
   ['npm', PackageManager.npm, false, `${InternalCommand.cwd}npm run start -- --host=0.0.0.0`],
-  ['pnpm', PackageManager.pnpm, false, `${InternalCommand.cwd}pnpm start -- --host=0.0.0.0`],
+  ['pnpm', PackageManager.pnpm, false, `${InternalCommand.cwd}pnpm start --host=0.0.0.0`],
   ['bun', PackageManager.bun, false, `${InternalCommand.cwd}bun run start -- --host=0.0.0.0`],
   ['Yarn Classic', PackageManager.yarn, false, `${InternalCommand.cwd}yarn run start -- --host=0.0.0.0`],
   ['Yarn Berry', PackageManager.yarn, true, `${InternalCommand.cwd}yarn run start --host=0.0.0.0`],
@@ -59,9 +59,10 @@ test('the separator is kept for Yarn Classic', () => {
   expect(getServeScriptArgumentSeparator(PackageManager.yarn, false)).toBe(' -- ');
 });
 
-test.each([PackageManager.npm, PackageManager.pnpm, PackageManager.bun])(
-  'the separator is kept for %s',
-  (packageManager) => {
-    expect(getServeScriptArgumentSeparator(packageManager, false)).toBe(' -- ');
-  },
-);
+test('the separator is not added for pnpm', () => {
+  expect(getServeScriptArgumentSeparator(PackageManager.pnpm, false)).toBe(' ');
+});
+
+test.each([PackageManager.npm, PackageManager.bun])('the separator is kept for %s', (packageManager) => {
+  expect(getServeScriptArgumentSeparator(packageManager, false)).toBe(' -- ');
+});
