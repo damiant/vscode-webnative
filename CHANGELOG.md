@@ -1,5 +1,9 @@
 ## Changelog
 
+### Version 2.2.22
+
+- Fix live reload with pnpm (issue #114): leave out the `--` separator, which pnpm 7 and later pass to the serve script as a literal argument
+
 ### Version 2.2.21
 
 - Fix live reload with Yarn Berry (2 and later) on every platform: leave out the `--` separator so the serve script receives its options instead of a literal `--`. Yarn Classic, npm, pnpm and bun keep the separator. The separator now follows the Yarn version instead of the operating system
